@@ -30,9 +30,10 @@
     --text-muted: #A4B0BE;
     --white: #ffffff;
     
-    /* 폰트 체계 */
+    /* 폰트 체계 (Cute Pastel Theme) */
     --font-title: 'Jua', 'Gaegu', 'Outfit', sans-serif;
     --font-body: 'Sunflower', 'Noto Sans KR', 'Outfit', sans-serif;
+    --font-menu: 'Pretendard', 'IBM Plex Sans KR', 'Noto Sans KR', sans-serif;
     
     --radius-sm: 12px;
     --radius-md: 20px;
@@ -352,14 +353,15 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
-    padding: 14px 20px;
+    gap: 10px;
+    padding: 16px 24px;
     border: none;
     outline: none;
     background: transparent;
     color: var(--text-secondary);
     font-family: var(--font-title);
-    font-size: 1.15rem;
+    font-size: 1.35rem;
+    font-weight: 700;
     border-radius: var(--radius-full);
     cursor: pointer;
     transition: var(--transition-bounce);
@@ -378,7 +380,7 @@ body {
 }
 
 .tab-button .material-symbols-rounded {
-    font-size: 1.3rem;
+    font-size: 1.5rem;
 }
 
 /* --- 날짜 탐색 바 --- */
@@ -598,13 +600,13 @@ body {
 .menu-item {
     display: flex;
     align-items: center;
-    gap: 10px;
-    padding: 10px 14px;
-    background: #FFFDF0;
+    gap: 14px;
+    padding: 14px 18px;
+    background: #FFFFFF;
     border-radius: var(--radius-sm);
-    border: 1.5px solid #F0F0F0;
-    font-family: var(--font-body);
-    font-size: 1.05rem;
+    border: 1.5px solid #FFEAA7;
+    box-shadow: 0 4px 12px rgba(255, 190, 118, 0.12);
+    font-family: var(--font-menu);
     color: var(--text-primary);
     transition: var(--transition-bounce);
     position: relative;
@@ -614,16 +616,27 @@ body {
 .menu-item:hover {
     background: #FFF0F5;
     border-color: #FFD1DC;
-    transform: translateX(4px);
+    transform: translateX(4px) scale(1.01);
+    box-shadow: 0 6px 16px rgba(255, 107, 129, 0.18);
 }
 
 .menu-item-icon {
-    font-size: 1.3rem;
+    font-size: 1.75rem;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .menu-item-name {
-    font-weight: 500;
+    font-family: var(--font-menu);
+    font-size: 1.55rem;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: -0.3px;
     flex: 1;
+    color: #1A1D20;
+    word-break: keep-all;
 }
 
 /* 알레르기 강조 스타일 */
@@ -634,15 +647,16 @@ body {
 }
 
 .menu-item-allergies {
-    font-size: 0.82rem;
+    font-size: 0.92rem;
     color: var(--warning-color);
     background: #FFE3E6;
-    padding: 4px 10px;
+    padding: 5px 12px;
     border-radius: var(--radius-full);
-    font-family: var(--font-title);
+    font-family: var(--font-menu);
+    font-weight: 600;
     display: inline-flex;
     align-items: center;
-    gap: 4px;
+    gap: 5px;
     margin-top: 4px;
     width: 100%;
 }
@@ -1037,4 +1051,19 @@ body {
     color: var(--text-muted);
     font-family: var(--font-title);
     font-size: 0.95rem;
+}
+
+
+/* --- 반응형 화면 (모바일 가독성 최적화) --- */
+@media (max-width: 600px) {
+    .menu-item-name {
+        font-size: 1.4rem;
+    }
+    .menu-item-icon {
+        font-size: 1.6rem;
+    }
+    .menu-item {
+        padding: 12px 14px;
+        gap: 10px;
+    }
 }
